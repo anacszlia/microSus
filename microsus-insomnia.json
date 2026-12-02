@@ -1,0 +1,1772 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-21T00:51:10.000Z",
+  "__export_source": "microsus",
+  "resources": [
+    {
+      "_id": "wrk_microsus",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "MicroSUS",
+      "description": "Servidor HTTP de fila de pronto-socorro. Rode com o servidor recém-iniciado para os ids baterem.",
+      "scope": "collection",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "env_microsus",
+      "_type": "environment",
+      "parentId": "wrk_microsus",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "chave": ""
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "chave"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1,
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "fld_01",
+      "_type": "request_group",
+      "parentId": "wrk_microsus",
+      "name": "01 Login",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 100,
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "fld_02",
+      "_type": "request_group",
+      "parentId": "wrk_microsus",
+      "name": "02 Cadastro",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 200,
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "fld_03",
+      "_type": "request_group",
+      "parentId": "wrk_microsus",
+      "name": "03 Fila e consultas",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 300,
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "fld_04",
+      "_type": "request_group",
+      "parentId": "wrk_microsus",
+      "name": "04 Chamar e finalizar",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 400,
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "fld_05",
+      "_type": "request_group",
+      "parentId": "wrk_microsus",
+      "name": "05 Rotas inválidas",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 500,
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_01",
+      "_type": "request",
+      "parentId": "fld_01",
+      "name": "01 Login senha errada → 403",
+      "description": "Esperado: 403 e {\"erro\": \"Credenciais inválidas.\"}",
+      "method": "POST",
+      "url": "{{ _.base_url }}/login",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario\": \"admin\",\n  \"senha\": \"errada\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_01_ct"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_02",
+      "_type": "request",
+      "parentId": "fld_01",
+      "name": "02 Login sem senha → 400",
+      "description": "Esperado: 400. Campo obrigatório ausente: senha.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/login",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario\": \"admin\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_02_ct"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_03",
+      "_type": "request",
+      "parentId": "fld_01",
+      "name": "03 Login JSON inválido → 400",
+      "description": "Esperado: 400. JSON inválido.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/login",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_03_ct"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_04",
+      "_type": "request",
+      "parentId": "fld_01",
+      "name": "04 Login válido → 200",
+      "description": "Esperado: 200 {\"chave\": \"<12 hex>\"}. Copie a chave para o ambiente, no campo chave. Os POST seguintes usam Authorization: {{ _.chave }}.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/login",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario\": \"admin\",\n  \"senha\": \"admin123\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_04_ct"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_05",
+      "_type": "request",
+      "parentId": "fld_01",
+      "name": "05 GET /login → 405",
+      "description": "Esperado: 405. Header Allow: POST.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/login",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_06",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "06 Cadastrar sem Authorization → 401",
+      "description": "Esperado: 401. Não cria paciente.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Sem Token\",\n  \"sintoma\": \"dor\",\n  \"prioridade\": \"verde\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_06_ct"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_07",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "07 Cadastrar com chave errada → 401",
+      "description": "Esperado: 401.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Token Ruim\",\n  \"sintoma\": \"dor\",\n  \"prioridade\": \"verde\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_07_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "chave-errada",
+          "id": "req_07_x0"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_08",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "08 Maria vermelho → 201 id 1",
+      "description": "Esperado: 201. estado EM_FILA, prognostico null, id 1. Este é o primeiro da fila.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria Silva\",\n  \"sintoma\": \"dor no peito\",\n  \"prioridade\": \"vermelho\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_08_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_08_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 8,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_09",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "09 João verde → 201 id 2",
+      "description": "Esperado: 201 id 2. Verde chegou antes do amarelo, mas sai depois dele.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"João Souza\",\n  \"sintoma\": \"tosse\",\n  \"prioridade\": \"verde\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_09_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_09_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 9,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_10",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "10 Ana amarelo → 201 id 3",
+      "description": "Esperado: 201 id 3.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Lima\",\n  \"sintoma\": \"febre alta\",\n  \"prioridade\": \"amarelo\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_10_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_10_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 10,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_11",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "11 Pedro verde → 201 id 4",
+      "description": "Esperado: 201 id 4. Mesma cor do João: João (id 2) sai antes de Pedro.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Pedro Alves\",\n  \"sintoma\": \"corte no braço\",\n  \"prioridade\": \"verde\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_11_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_11_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 11,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_12",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "12 Lúcia vermelho → 201 id 5",
+      "description": "Esperado: 201 id 5. Vermelho, mas Maria (id 1) chegou antes e sai primeiro.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Lúcia Ferreira\",\n  \"sintoma\": \"falta de ar\",\n  \"prioridade\": \"vermelho\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_12_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_12_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 12,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_13",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "13 Sem nome → 400",
+      "description": "Esperado: 400. Não incrementa o id.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"sintoma\": \"dor\",\n  \"prioridade\": \"verde\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_13_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_13_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 13,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_14",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "14 Sem sintoma → 400",
+      "description": "Esperado: 400.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Carlos\",\n  \"prioridade\": \"verde\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_14_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_14_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 14,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_15",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "15 Sem prioridade → 400",
+      "description": "Esperado: 400.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Carlos\",\n  \"sintoma\": \"dor\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_15_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_15_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 15,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_16",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "16 Prioridade azul → 400",
+      "description": "Esperado: 400. Use vermelho, amarelo ou verde.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Carlos\",\n  \"sintoma\": \"dor\",\n  \"prioridade\": \"azul\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_16_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_16_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 16,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_17",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "17 Nome numérico → 400",
+      "description": "Esperado: 400. Tipo incompatível.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": 10,\n  \"sintoma\": \"dor\",\n  \"prioridade\": \"verde\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_17_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_17_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 17,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_18",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "18 Nome vazio → 400",
+      "description": "Esperado: 400.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"   \",\n  \"sintoma\": \"dor\",\n  \"prioridade\": \"verde\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_18_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_18_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 18,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_19",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "19 JSON inválido → 400",
+      "description": "Esperado: 400.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_19_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_19_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 19,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_20",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "20 JSON que não é objeto → 400",
+      "description": "Esperado: 400. O corpo deve ser um objeto JSON.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "[1, 2, 3]"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_20_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_20_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 20,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_21",
+      "_type": "request",
+      "parentId": "fld_02",
+      "name": "21 Corpo vazio → 400",
+      "description": "Esperado: 400. Corpo ausente.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": ""
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_21_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_21_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 21,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_22",
+      "_type": "request",
+      "parentId": "fld_03",
+      "name": "22 GET /fila → 200 HTML",
+      "description": "Esperado: 200 text/html. Ordem das linhas: Maria (vermelho), Lúcia (vermelho), Ana (amarelo), João (verde), Pedro (verde).",
+      "method": "GET",
+      "url": "{{ _.base_url }}/fila",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 22,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_23",
+      "_type": "request",
+      "parentId": "fld_03",
+      "name": "23 GET /pacientes/1 → 200",
+      "description": "Esperado: 200. Maria, EM_FILA, prognostico null, horaChegada preenchida.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pacientes/1",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 23,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_24",
+      "_type": "request",
+      "parentId": "fld_03",
+      "name": "24 GET /pacientes/999 → 404",
+      "description": "Esperado: 404. Paciente não encontrado.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pacientes/999",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 24,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_25",
+      "_type": "request",
+      "parentId": "fld_03",
+      "name": "25 GET /pacientes/abc → 404",
+      "description": "Esperado: 404. Rota não encontrada (id não numérico).",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pacientes/abc",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 25,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_26",
+      "_type": "request",
+      "parentId": "fld_03",
+      "name": "26 GET /estatisticas → 200",
+      "description": "Esperado: total 5; porEstado EM_FILA 5, EM_ATENDIMENTO 0, ATENDIDO 0; porPrioridade vermelho 2, amarelo 1, verde 2.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/estatisticas",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 26,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_27",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "27 Finalizar Ana ainda EM_FILA → 409",
+      "description": "Esperado: 409. Paciente está EM_FILA. Não é possível finalizar sem antes chamar para atendimento.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes/3/finalizar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"prognostico\": \"alta\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_27_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_27_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 27,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_28",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "28 Chamar → Maria id 1",
+      "description": "Esperado: 200. id 1, estado EM_ATENDIMENTO. Vermelho mais antigo.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chamar",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_28_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 28,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_29",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "29 Finalizar Maria → 200 ATENDIDO",
+      "description": "Esperado: 200. estado ATENDIDO, prognostico preenchido.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes/1/finalizar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"prognostico\": \"infarto estabilizado, encaminhada à UTI\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_29_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_29_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 29,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_30",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "30 Finalizar Maria de novo → 409",
+      "description": "Esperado: 409. Paciente já está ATENDIDO. Não há transição possível.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes/1/finalizar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"prognostico\": \"tentativa inválida\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_30_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_30_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 30,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_31",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "31 GET /pacientes/1 já atendida",
+      "description": "Esperado: 200. estado ATENDIDO e prognostico não nulo.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pacientes/1",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 31,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_32",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "32 Chamar → Lúcia id 5",
+      "description": "Esperado: 200. id 5 Lúcia, EM_ATENDIMENTO. Segundo vermelho.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chamar",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_32_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 32,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_33",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "33 GET /fila sem os vermelhos",
+      "description": "Esperado: 200 HTML só com Ana, João e Pedro, nessa ordem.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/fila",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 33,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_34",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "34 Finalizar id 999 → 404",
+      "description": "Esperado: 404.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes/999/finalizar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"prognostico\": \"alta\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_34_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_34_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 34,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_35",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "35 Finalizar Lúcia sem prognostico → 400",
+      "description": "Esperado: 400. Lúcia continua EM_ATENDIMENTO.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes/5/finalizar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_35_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_35_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 35,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_36",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "36 Prognóstico numérico → 400",
+      "description": "Esperado: 400. Campo prognostico deve ser texto.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes/5/finalizar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"prognostico\": 10\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_36_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_36_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 36,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_37",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "37 Finalizar Lúcia → 200",
+      "description": "Esperado: 200. estado ATENDIDO.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes/5/finalizar",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"prognostico\": \"crise asmática controlada\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_37_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_37_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 37,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_38",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "38 Chamar → Ana id 3",
+      "description": "Esperado: 200. id 3 Ana. Amarelo antes dos verdes.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chamar",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_38_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 38,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_39",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "39 Chamar → João id 2",
+      "description": "Esperado: 200. id 2 João. Verde mais antigo.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chamar",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_39_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 39,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_40",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "40 Chamar → Pedro id 4",
+      "description": "Esperado: 200. id 4 Pedro.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chamar",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_40_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 40,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_41",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "41 Chamar com fila vazia → 404",
+      "description": "Esperado: 404. Nenhum paciente na fila.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chamar",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_41_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 41,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_42",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "42 Chamar sem Authorization → 401",
+      "description": "Esperado: 401.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/chamar",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 42,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_43",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "43 GET /fila vazia",
+      "description": "Esperado: 200 HTML com a mensagem de nenhum paciente aguardando.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/fila",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 43,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_44",
+      "_type": "request",
+      "parentId": "fld_04",
+      "name": "44 GET /estatisticas finais",
+      "description": "Esperado: total 5; EM_FILA 0; EM_ATENDIMENTO 3 (Ana, João, Pedro); ATENDIDO 2 (Maria, Lúcia); vermelho 2, amarelo 1, verde 2.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/estatisticas",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 44,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_45",
+      "_type": "request",
+      "parentId": "fld_05",
+      "name": "45 GET /pacientes → 405",
+      "description": "Esperado: 405. Allow: POST.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pacientes",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 45,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_46",
+      "_type": "request",
+      "parentId": "fld_05",
+      "name": "46 GET /chamar → 405",
+      "description": "Esperado: 405. Allow: POST.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/chamar",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 46,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_47",
+      "_type": "request",
+      "parentId": "fld_05",
+      "name": "47 POST /fila → 405",
+      "description": "Esperado: 405. Allow: GET.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/fila",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_47_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_47_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 47,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_48",
+      "_type": "request",
+      "parentId": "fld_05",
+      "name": "48 POST /estatisticas → 405",
+      "description": "Esperado: 405. Allow: GET.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/estatisticas",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_48_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_48_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 48,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_49",
+      "_type": "request",
+      "parentId": "fld_05",
+      "name": "49 DELETE /pacientes/1 → 405",
+      "description": "Esperado: 405. Allow: GET.",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/pacientes/1",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 49,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_50",
+      "_type": "request",
+      "parentId": "fld_05",
+      "name": "50 PUT /pacientes/1 → 405",
+      "description": "Esperado: 405. Allow: GET.",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/pacientes/1",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 50,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_51",
+      "_type": "request",
+      "parentId": "fld_05",
+      "name": "51 GET /pacientes/1/finalizar → 405",
+      "description": "Esperado: 405. Allow: POST.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pacientes/1/finalizar",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 51,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_52",
+      "_type": "request",
+      "parentId": "fld_05",
+      "name": "52 GET / → 404",
+      "description": "Esperado: 404. Rota não encontrada.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 52,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_53",
+      "_type": "request",
+      "parentId": "fld_05",
+      "name": "53 GET /naoexiste → 404",
+      "description": "Esperado: 404.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/naoexiste",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 53,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    },
+    {
+      "_id": "req_54",
+      "_type": "request",
+      "parentId": "fld_05",
+      "name": "54 POST /naoexiste → 404",
+      "description": "Esperado: 404.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/naoexiste",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json",
+          "id": "req_54_ct"
+        },
+        {
+          "name": "Authorization",
+          "value": "{{ _.chave }}",
+          "id": "req_54_auth"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 54,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "created": 1795222270775,
+      "modified": 1795222270775
+    }
+  ]
+}

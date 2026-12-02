@@ -1,0 +1,209 @@
+python3 servidor.py
+01 — Login
+#	Pedido	Body	Esperado
+01
+POST /login
+{"usuario":"admin","senha":"errada"}
+403 Credenciais inválidas
+02
+POST /login
+{"usuario":"admin"}
+400 falta senha
+03
+POST /login
+{
+400 JSON inválido
+04
+POST /login
+{"usuario":"admin","senha":"admin123"}
+200 {"chave":"<12 caracteres>"} — copie a chave
+05
+GET /login
+—
+405 Allow: POST
+
+02 — Cadastro
+O 06 não leva Authorization. O 07 leva Authorization: chave-errada. Do 08 ao 21, use a chave do login.
+
+#	Body	Esperado
+06
+{"nome":"Sem Token","sintoma":"dor","prioridade":"verde"}
+401 e nenhum paciente criado
+07
+o mesmo, com chave errada
+401
+08
+{"nome":"Maria Silva","sintoma":"dor no peito","prioridade":"vermelho"}
+201 id 1, EM_FILA, prognostico: null
+09
+{"nome":"João Souza","sintoma":"tosse","prioridade":"verde"}
+201 id 2
+10
+{"nome":"Ana Lima","sintoma":"febre alta","prioridade":"amarelo"}
+201 id 3
+11
+{"nome":"Pedro Alves","sintoma":"corte no braço","prioridade":"verde"}
+201 id 4
+12
+{"nome":"Lúcia Ferreira","sintoma":"falta de ar","prioridade":"vermelho"}
+201 id 5
+13
+{"sintoma":"dor","prioridade":"verde"}
+400 falta nome
+14
+{"nome":"Carlos","prioridade":"verde"}
+400 falta sintoma
+15
+{"nome":"Carlos","sintoma":"dor"}
+400 falta prioridade
+16
+{"nome":"Carlos","sintoma":"dor","prioridade":"azul"}
+400 prioridade inválida
+17
+{"nome":10,"sintoma":"dor","prioridade":"verde"}
+400 tipo incompatível
+18
+{"nome":" ","sintoma":"dor","prioridade":"verde"}
+400 nome vazio
+19
+{
+400 JSON inválido
+20
+[1,2,3]
+400 o corpo precisa ser um objeto
+21
+body vazio
+400
+Os 400 não consomem id. O próximo paciente continuaria sendo o 6.
+
+03 — Fila e consultas
+Estes GET não usam autenticação.
+
+#	Pedido	Esperado
+22
+GET /fila
+200 text/html. Ordem: Maria, Lúcia, Ana, João, Pedro
+23
+GET /pacientes/1
+200 Maria, EM_FILA, horaChegada preenchida, prognostico null
+24
+GET /pacientes/999
+404 Paciente não encontrado
+25
+GET /pacientes/abc
+404 rota não encontrada
+26
+GET /estatisticas
+200 total: 5, EM_FILA: 5, EM_ATENDIMENTO: 0, ATENDIDO: 0, vermelho 2, amarelo 1, verde 2
+No navegador, com a fila ainda cheia: http://localhost:8080/fila
+
+04 — Chamar e finalizar
+Do 27 ao 41, envie a chave. O 42 vai sem chave.
+
+#	Pedido	Body	Esperado
+27
+POST /pacientes/3/finalizar
+{"prognostico":"alta"}
+409 Ana está EM_FILA
+28
+POST /chamar
+—
+200 Maria, id 1, EM_ATENDIMENTO
+29
+POST /pacientes/1/finalizar
+{"prognostico":"infarto estabilizado, encaminhada à UTI"}
+200 ATENDIDO
+30
+POST /pacientes/1/finalizar
+{"prognostico":"tentativa inválida"}
+409 já está ATENDIDO
+31
+GET /pacientes/1
+—
+200 prognóstico preenchido
+32
+POST /chamar
+—
+200 Lúcia, id 5, EM_ATENDIMENTO
+33
+GET /fila
+—
+200 só Ana, João, Pedro
+34
+POST /pacientes/999/finalizar
+{"prognostico":"alta"}
+404
+35
+POST /pacientes/5/finalizar
+{}
+400 Lúcia segue EM_ATENDIMENTO
+36
+POST /pacientes/5/finalizar
+{"prognostico":10}
+400 prognóstico tem de ser texto
+37
+POST /pacientes/5/finalizar
+{"prognostico":"crise asmática controlada"}
+200 ATENDIDO
+38
+POST /chamar
+—
+200 Ana, id 3
+39
+POST /chamar
+—
+200 João, id 2
+40
+POST /chamar
+—
+200 Pedro, id 4
+41
+POST /chamar
+—
+404 nenhum paciente na fila
+42
+POST /chamar sem Authorization
+—
+401
+43
+GET /fila
+—
+200 HTML de fila vazia
+44
+GET /estatisticas
+—
+200 total: 5, EM_FILA: 0, EM_ATENDIMENTO: 3, ATENDIDO: 2, vermelho 2, amarelo 1, verde 2
+POST /chamar só escolhe quem está EM_FILA, então ninguém em atendimento ou já atendido volta para a fila.
+
+05 — Método errado e rota inexistente
+#	Pedido	Esperado
+45
+GET /pacientes
+405 Allow: POST
+46
+GET /chamar
+405 Allow: POST
+47
+POST /fila com {} e chave
+405 Allow: GET
+48
+POST /estatisticas com {} e chave
+405 Allow: GET
+49
+DELETE /pacientes/1
+405 Allow: GET
+50
+PUT /pacientes/1
+405 Allow: GET
+51
+GET /pacientes/1/finalizar
+405 Allow: POST
+52
+GET /
+404
+53
+GET /naoexiste
+404
+54
+POST /naoexiste com {} e chave
+404
